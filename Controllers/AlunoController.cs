@@ -12,13 +12,11 @@ namespace Cadastro_Aluno.Controllers
         }
 
         [HttpPost]
-        public IActionResult Cadastrar (Aluno aluno)
+        public IActionResult Cadastrar(Aluno aluno)
         {
-
             if (ModelState.IsValid) 
             {
-            ViewBag.Sucesso = $"Aluno {aluno.Nome} cadastrado com sucesso!";
-            return View(new Aluno());
+                return View("Confirmacao", aluno);
             }
 
             return View(aluno);
