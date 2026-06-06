@@ -1,0 +1,14 @@
+.vscode/
+.ionide/
+
+*.user
+*.userosscache
+*.sln.docstates
+
+[Db]in/
+[Oo]bj/
+[Ll]og/
+[Tt]mp/
+
+.DS_Store
+Thumbs.db

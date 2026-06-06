@@ -1,0 +1,60 @@
+@model Cadastro_Aluno.Models.Aluno 
+
+@{
+    ViewData ["Title"] = "Cadastrar Aluno";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow">
+    <div class="card-header bg-primary text-white text-center">
+        <h3>Cadastro de Alunos</h3>
+    </div>
+    <div class="card-body p-4">
+
+        @if (ViewBag.Sucesso != null)
+        {
+            <div class="alert alert-success text-center fw-bold" role="alert">
+                @ViewBag.Sucesso
+                </div>
+        }
+
+        <form asp-action="Cadastrar" method="post">
+
+            <div class="mb-3 text-start">
+                <label asp-for="Nome" class="form-label fw-bold"></label>
+                <input asp-for="Nome" class="form-control" placeholder="Digite o nome completo"/>
+                <span asp-validation-for="Nome" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label asp-for="Email" class="form-label fw-bold"></label>
+                <input asp-for="Email" class="form-control" placeholder="exemplo@gmail.com"/>
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label asp-for="RA" class="form-label fw-bold"></label>
+                <input asp-for="RA" class="form-control" placeholder="Digite o RA"/>
+                <span asp-validation-for="RA" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label asp-for="Curso" class="form-label fw-bold"></label>
+                <input asp-for="Curso" class="form-control" placeholder="Engenharia, ADS, Medicina..."/>
+                <span asp-validation-for="Curso" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label asp-for="DataNascimento" class="form-label fw-bold"></label>
+                <input asp-for="DataNascimento" class="form-control"/>
+                <span asp-validation-for="DataNascimento" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg fw-bold">Salvar Cadastro</button>
+            </div>
+
+        </form>
+    </div>
+  </div>
+</div>
