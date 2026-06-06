@@ -1,0 +1,49 @@
+@model Cadastro_Aluno.Models.Aluno
+
+@{
+    ViewData["Title"] = "Confirmação de Cadastro";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow border-success">
+        
+        <div class="card-header bg-success text-white text-center p-4">
+            <i class="bi bi-check-circle-fill fs-1 d-block mb-2"></i>
+            <h3 class="mb-0 fw-bold">Cadastro Realizado com Sucesso!</h3>
+        </div>
+    
+        <div class="card-body p-4">
+            <p class="text-muted text-center mb-4">
+                Os dados do aluno foram processados e salvos temporariamente na memória.
+            </p>
+
+            <h5 class="fw-bold border-bottom pb-2 mb-3 text-secondary">Resumo Dos Dados</h5>
+
+            <div class="mb-2">
+                <strong>Nome Completo:</strong> <span class="text-dark">@Model.Nome</span>
+            </div>
+
+            <div class="mb-2">
+                <strong>E-mail:</strong> <span class="text-dark">@Model.Email</span>
+            </div>
+
+            <div class="mb-2">
+                <strong>RA (Registro Acadêmico):</strong> <span class="text-dark">@Model.RA</span>
+            </div>
+
+            <div class="mb-2">
+                <strong>Curso:</strong> <span class="text-dark">@Model.Curso</span>
+            </div>
+
+            <div class="mb-4">
+                <strong>Data de Nascimento:</strong> <span class="text-dark">@Model.DataNascimento.ToString("dd/MM/yyyy")</span>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a asp-action="Cadastrar" class="btn btn-outline-success btn-lg fw-bold">
+                    Cadastrar Outro Aluno
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
